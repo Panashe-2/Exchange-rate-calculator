@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exchange Rate Calculator</title>
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: Blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background-color: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .input-group {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            padding: 10px;
+            width: 60%;
+            border: 1px solid #ccc;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+
+        .input-group button {
+            padding: 10px;
+            border: none;
+            background-color: green;
+            color: white;
+            cursor: pointer;
+            border-radius: 0 4px 4px 0;
+            font-size: 16px;
+        }
+
+        .input-group button:hover {
+            background-color: black;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background-color: Blue;
+            color: White;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: White;
+        }
+
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-group input, .input-group button {
+                width: 100%;
+                border-radius: 4px;
+            }
+
+            .input-group button {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <h2>Exchange Rate Calculator</h2>
+        <div class="input-group">
+            <input type="number" id="zarAmount" placeholder="Enter ZAR amount" min="0">
+            <button onclick="convertCurrencies()">Convert</button>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Currency</th>
+                    <th>Rate (ZAR)</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody id="currencyTable">
+             
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+
+        const currencies = {
+            "USD": 18.24,
+            "EUR": 19.89,
+            "GBP": 23.60,
+            "JPY": 0.12,
+            "AUD": 12.22,
+            "CAD": 13.31,
+            "CHF": 20.56,
+            "CNY": 2.51,
+            "INR": 0.22,
+            "BRL": 3.37
+        };
+
+        
+        const currencyTable = document.getElementById('currencyTable');
+        for (const [currency, rate] of Object.entries(currencies)) {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${currency}</td>
+                <td>${rate}</td>
+                <td id="amount-${currency}">-</td>
+            `;
+            currencyTable.appendChild(row);
+        }
+
+        // Conversion function
+        function convertCurrencies() {
+            const zar = parseFloat(document.getElementById('zarAmount').value);
+            if (isNaN(zar) || zar < 0) {
+                alert("Please enter a valid positive amount in ZAR.");
+                return;
+            }
+
+            for (const currency in currencies) {
+                const converted = (zar / currencies[currency]).toFixed(2);
+                document.getElementById(`amount-${currency}`).textContent = converted;
+            }
+        }
+    </script>
+
+</body>
+</html>
